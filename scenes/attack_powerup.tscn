@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://0owfyxue2m5b"]
+
+[ext_resource type="PackedScene" uid="uid://bqkxpnwq8epfb" path="res://scenes/powerup.tscn" id="1_w8xqx"]
+[ext_resource type="Script" path="res://scenes/attack_powerup.gd" id="2_i62jq"]
+
+[node name="powerup" instance=ExtResource("1_w8xqx")]
+script = ExtResource("2_i62jq")
+
+[node name="AnimatedSprite2D" parent="." index="0"]
+modulate = Color(1, 0.356863, 0.368627, 1)

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bswmkigf43ecl"
+path="res://.godot/imported/ASMR Calm and Relaxing Wave Sounds 4K Day & Night Shot on Xiaomi 12T Pro.mp3-307fda6ff884b2768bd5b787f28b0739.mp3str"
+
+[deps]
+
+source_file="res://sounds/ASMR Calm and Relaxing Wave Sounds 4K Day & Night Shot on Xiaomi 12T Pro.mp3"
+dest_files=["res://.godot/imported/ASMR Calm and Relaxing Wave Sounds 4K Day & Night Shot on Xiaomi 12T Pro.mp3-307fda6ff884b2768bd5b787f28b0739.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,147 @@
+[gd_scene load_steps=22 format=3 uid="uid://br2e4on162tnm"]
+
+[ext_resource type="PackedScene" uid="uid://xy18i1ouj2lu" path="res://scenes/level.tscn" id="1_qma1i"]
+[ext_resource type="Script" path="res://scenes/main.gd" id="1_ryr7l"]
+[ext_resource type="PackedScene" uid="uid://bmve3qvq670ee" path="res://scenes/player.tscn" id="2_5odyi"]
+[ext_resource type="AudioStream" uid="uid://bn36psyf0jhku" path="res://sounds/Metal Gear Solid 3 OST - Sea Breeze [Extended].mp3" id="3_ui60m"]
+[ext_resource type="PackedScene" uid="uid://bbx403haw2h71" path="res://scenes/game_ui.tscn" id="4_rkwgp"]
+[ext_resource type="PackedScene" uid="uid://bb4ew5drxmkrd" path="res://scenes/balloon.tscn" id="6_m6rnm"]
+[ext_resource type="AudioStream" uid="uid://bswmkigf43ecl" path="res://sounds/ASMR Calm and Relaxing Wave Sounds 4K Day & Night Shot on Xiaomi 12T Pro.mp3" id="7_y6r87"]
+[ext_resource type="AudioStream" uid="uid://r4utinandm1w" path="res://sounds/warning-notification-call-184996.mp3" id="8_qsdjw"]
+
+[sub_resource type="Gradient" id="Gradient_hhm77"]
+colors = PackedColorArray(0.537255, 0, 0, 0.4, 1, 0.160784, 0.113725, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kltyk"]
+gradient = SubResource("Gradient_hhm77")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_31kvx"]
+offsets = PackedFloat32Array(0.14, 1)
+colors = PackedColorArray(0.537255, 0, 0, 0.760784, 1, 0.160784, 0.113725, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gpbbu"]
+gradient = SubResource("Gradient_31kvx")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_of1w7"]
+offsets = PackedFloat32Array(0.24, 1)
+colors = PackedColorArray(0.537255, 0, 0, 0.796078, 1, 0.160784, 0.113725, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_noq5b"]
+gradient = SubResource("Gradient_of1w7")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_m84pd"]
+offsets = PackedFloat32Array(0.19, 1)
+colors = PackedColorArray(0.537255, 0, 0, 0.796078, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_k6748"]
+gradient = SubResource("Gradient_m84pd")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_g5ok2"]
+colors = PackedColorArray(0.537255, 0, 0, 0.796078, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_05v6f"]
+gradient = SubResource("Gradient_g5ok2")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_rcu23"]
+frames = 5
+speed_scale = 4.0
+frame_0/texture = SubResource("GradientTexture2D_kltyk")
+frame_0/duration = 0.2
+frame_1/texture = SubResource("GradientTexture2D_gpbbu")
+frame_1/duration = 0.2
+frame_2/texture = SubResource("GradientTexture2D_noq5b")
+frame_2/duration = 1.0
+frame_3/texture = SubResource("GradientTexture2D_k6748")
+frame_3/duration = 1.0
+frame_4/texture = SubResource("GradientTexture2D_05v6f")
+frame_4/duration = 1.0
+
+[sub_resource type="Curve2D" id="Curve2D_ostpt"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 205, 4, 0, 0, 0, 0, 416, 3, 0, 0, 0, 0, 769, 5, 0, 0, 0, 0, 875, 6)
+}
+point_count = 4
+
+[sub_resource type="Curve2D" id="Curve2D_8xt5v"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 265, 616, 0, 0, 0, 0, 875, 612)
+}
+point_count = 2
+
+[node name="Main" type="Node"]
+script = ExtResource("1_ryr7l")
+balloon_scene = ExtResource("6_m6rnm")
+
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="BalloonSpawnTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="PowerTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Level" parent="." instance=ExtResource("1_qma1i")]
+
+[node name="Warning" type="TextureRect" parent="."]
+visible = false
+offset_left = -7.0
+offset_top = 621.0
+offset_right = 33.0
+offset_bottom = 661.0
+scale = Vector2(28.2905, 3.52)
+texture = SubResource("AnimatedTexture_rcu23")
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("2_5odyi")]
+position = Vector2(562, 604)
+scale = Vector2(2.4707, 2.23184)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+visible = false
+position = Vector2(-1.90735e-06, -67.6572)
+scale = Vector2(0.404744, 0.448061)
+zoom = Vector2(1.05, 1.05)
+limit_left = 10
+limit_top = 10
+limit_right = 1150
+position_smoothing_enabled = true
+
+[node name="game_ui" parent="." instance=ExtResource("4_rkwgp")]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." groups=["audio"]]
+process_mode = 3
+stream = ExtResource("3_ui60m")
+autoplay = true
+
+[node name="BalloonPath" type="Path2D" parent="."]
+position = Vector2(34, 142)
+curve = SubResource("Curve2D_ostpt")
+
+[node name="BalloonSpawnLocation" type="PathFollow2D" parent="BalloonPath"]
+position = Vector2(205, 4)
+rotation = -0.0047393
+
+[node name="Waves" type="AudioStreamPlayer" parent="." groups=["audio"]]
+process_mode = 3
+stream = ExtResource("7_y6r87")
+autoplay = true
+
+[node name="WarningSignal" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_qsdjw")
+
+[node name="PowerupPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_8xt5v")
+
+[node name="PowerupPathLocation" type="PathFollow2D" parent="PowerupPath"]
+position = Vector2(265, 616)
+rotation = -0.00655728
+
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="timeout" from="BalloonSpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="PowerTimer" to="." method="_on_power_timer_timeout"]

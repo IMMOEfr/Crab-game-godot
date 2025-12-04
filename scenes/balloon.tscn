@@ -1,0 +1,58 @@
+[gd_scene load_steps=6 format=3 uid="uid://bb4ew5drxmkrd"]
+
+[ext_resource type="Script" path="res://scenes/balloon.gd" id="1_i38m8"]
+[ext_resource type="Texture2D" uid="uid://dkyhlo64htinw" path="res://assets/balloon1.png" id="1_qec0j"]
+[ext_resource type="AudioStream" uid="uid://d27sur7bk220e" path="res://sounds/Balloon Pop 1.wav" id="3_8ycuu"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rvgf2"]
+friction = 0.5
+bounce = 1.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7p4h4"]
+radius = 21.9812
+height = 61.9921
+
+[node name="Balloon" type="RigidBody2D"]
+position = Vector2(611, 324)
+collision_layer = 4
+collision_mask = 7
+mass = 0.05
+physics_material_override = SubResource("PhysicsMaterial_rvgf2")
+gravity_scale = 0.03
+script = ExtResource("1_i38m8")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -52.0
+offset_top = -51.0
+offset_right = 12.0
+offset_bottom = 13.0
+scale = Vector2(1.62833, 1.73839)
+texture = ExtResource("1_qec0j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visibility_layer = 3
+rotation = 0.0132575
+shape = SubResource("CapsuleShape2D_7p4h4")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 30
+lifetime = 0.05
+one_shot = true
+emission_shape = 1
+emission_sphere_radius = 25.0
+direction = Vector2(100, 100)
+gravity = Vector2(1, 10)
+color = Color(0.704554, 1, 0.99634, 1)
+
+[node name="FinishPop" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_8ycuu")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_finished"]
+[connection signal="timeout" from="FinishPop" to="." method="_on_finish_pop_timeout"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

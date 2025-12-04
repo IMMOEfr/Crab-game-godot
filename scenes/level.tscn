@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3 uid="uid://xy18i1ouj2lu"]
+
+[ext_resource type="Texture2D" uid="uid://5uo0etqp2qqj" path="res://assets/sky.png" id="1_356r2"]
+[ext_resource type="Texture2D" uid="uid://bcp4jrqal571m" path="res://assets/sea.png" id="2_j1wxy"]
+[ext_resource type="Texture2D" uid="uid://vy2mxnvca83n" path="res://assets/land.png" id="3_64uba"]
+[ext_resource type="Texture2D" uid="uid://cjlnodb44bsfk" path="res://assets/island.png" id="4_fwxx4"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_e1k8s"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_2m1wn"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7lw0q"]
+
+[node name="Level" type="StaticBody2D"]
+collision_mask = 7
+
+[node name="Sky" type="TextureRect" parent="."]
+offset_left = -350.0
+offset_top = 5.0
+offset_right = 1570.0
+offset_bottom = 1085.0
+texture = ExtResource("1_356r2")
+
+[node name="Sea" type="TextureRect" parent="."]
+offset_left = -350.0
+offset_top = -141.0
+offset_right = 1570.0
+offset_bottom = 939.0
+texture = ExtResource("2_j1wxy")
+
+[node name="Land" type="TextureRect" parent="."]
+offset_left = -345.0
+offset_top = -298.0
+offset_right = 1575.0
+offset_bottom = 782.0
+texture = ExtResource("3_64uba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(592, 624)
+shape = SubResource("WorldBoundaryShape2D_e1k8s")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(931, 599)
+rotation = -1.57079
+shape = SubResource("WorldBoundaryShape2D_2m1wn")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="."]
+position = Vector2(234, 569)
+rotation = 1.57079
+shape = SubResource("WorldBoundaryShape2D_7lw0q")
+
+[node name="Island" type="TextureRect" parent="."]
+offset_left = -56.0
+offset_top = 178.0
+offset_right = 1864.0
+offset_bottom = 1258.0
+scale = Vector2(0.262037, 0.290936)
+texture = ExtResource("4_fwxx4")

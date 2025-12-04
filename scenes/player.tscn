@@ -1,0 +1,119 @@
+[gd_scene load_steps=17 format=3 uid="uid://bmve3qvq670ee"]
+
+[ext_resource type="Script" path="res://scenes/player.gd" id="1_4wwib"]
+[ext_resource type="Texture2D" uid="uid://de8im7xvgy0x8" path="res://assets/player/attacking/Crab_Attack1.png" id="1_mwpm8"]
+[ext_resource type="Texture2D" uid="uid://xueyxy1ud6mx" path="res://assets/player/attacking/Crab_Attack2.png" id="2_80qr1"]
+[ext_resource type="Texture2D" uid="uid://bctkkyvlupjm" path="res://assets/player/attacking/Crab_Attack3.png" id="3_h5k5h"]
+[ext_resource type="Texture2D" uid="uid://or3odoa4egnj" path="res://assets/player/attacking/Crab_Attack4.png" id="4_2e7oh"]
+[ext_resource type="Texture2D" uid="uid://u8dyqm0ca503" path="res://assets/player/idle/Crab1.png" id="5_bovf8"]
+[ext_resource type="Texture2D" uid="uid://wibvpak81aoj" path="res://assets/player/idle/Crab2.png" id="6_0s17y"]
+[ext_resource type="Texture2D" uid="uid://ct3c6tdjbs731" path="res://assets/player/idle/Crab3.png" id="7_jdo2u"]
+[ext_resource type="Texture2D" uid="uid://dq0t531ro710x" path="res://assets/player/idle/Crab4.png" id="8_uvj7f"]
+[ext_resource type="Texture2D" uid="uid://d27vwowi34b3h" path="res://assets/player/idle/Crab5.png" id="9_2ckma"]
+[ext_resource type="Texture2D" uid="uid://b8q5levhgn3a1" path="res://assets/player/jumping/CrabMoving1.png" id="10_o5p0d"]
+[ext_resource type="Texture2D" uid="uid://vesige1sktma" path="res://assets/player/jumping/CrabMoving2.png" id="11_ylccn"]
+[ext_resource type="Texture2D" uid="uid://mrs3836uoiks" path="res://assets/player/jumping/CrabMoving3.png" id="12_e4vv8"]
+[ext_resource type="Texture2D" uid="uid://b88sfynelkolu" path="res://assets/player/jumping/CrabMoving4.png" id="13_usd6c"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vjdjc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mwpm8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_80qr1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h5k5h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2e7oh")
+}],
+"loop": false,
+"name": &"attack_up",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_bovf8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0s17y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jdo2u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_uvj7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2ckma")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_o5p0d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ylccn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_e4vv8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_usd6c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_o5p0d")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_bovf8")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rcivw"]
+radius = 5.0
+
+[node name="Player" type="CharacterBody2D"]
+z_index = 5
+collision_layer = 2
+script = ExtResource("1_4wwib")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vjdjc")
+animation = &"attack_up"
+frame = 3
+frame_progress = 1.0
+speed_scale = 0.8
+
+[node name="AttackTimer" type="Timer" parent="."]
+
+[node name="PlayerSFX" type="AudioStreamPlayer" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_rcivw")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(0, -8)
+
+[node name="PowerupTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animation_finished"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="finished" from="PlayerSFX" to="." method="_on_player_sfx_finished"]
+[connection signal="timeout" from="PowerupTimer" to="." method="_on_powerup_timer_timeout"]

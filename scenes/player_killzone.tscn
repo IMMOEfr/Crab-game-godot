@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://crk2nh4umca3o"]
+
+[ext_resource type="Script" path="res://scenes/player_killzone.gd" id="1_oo5dg"]
+[ext_resource type="AudioStream" uid="uid://d27sur7bk220e" path="res://sounds/Balloon Pop 1.wav" id="2_4aw4i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ybbc3"]
+size = Vector2(20, 2)
+
+[node name="PlayerKillzone" type="Area2D"]
+scale = Vector2(-1.05463, 1.11567)
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_oo5dg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ybbc3")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_4aw4i")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
